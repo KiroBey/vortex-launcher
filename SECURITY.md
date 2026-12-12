@@ -13,9 +13,16 @@
 - **Official Store Flows**: Steam (OpenID 2.0) and Epic Games (OAuth2) sign-in happens directly on the official store pages; Vortex never sees or stores Steam/Epic passwords.
 - **Reproducible Builds**: Official Windows (`.exe`, `.msi`, `.zip`) and macOS (`.dmg`) releases are built transparently from this repository via GitHub Actions and published with SHA-256 checksums.
 
-## Code Signing Policy (SignPath Foundation)
+## Code signing policy
 
-Free code signing is intended to be provided by SignPath.io using a certificate by the SignPath Foundation. All release artifacts are built strictly from tagged commits in this public repository with automated CI/CD.
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+### Team roles and members
+- **Authors / Committers & Reviewers**: [@KiroBey](https://github.com/KiroBey) (all changes are committed from MFA-protected GitHub accounts and reviewed prior to release).
+- **Approvers**: [@KiroBey](https://github.com/KiroBey) (every release signing request requires manual approval).
+
+### Privacy policy
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. See also the full [Privacy Policy](https://vortex-launcher-seven.vercel.app/privacy.html).
 
 ## Reporting a Vulnerability
 

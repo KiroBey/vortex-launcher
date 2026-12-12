@@ -21,6 +21,14 @@ npm run app:dev     # Geliştirme modu (Tauri v2)
 npm run app:build   # Üretim kurulum paketi (.exe/.msi veya .dmg)
 ```
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Committers and reviewers**: [@KiroBey](https://github.com/KiroBey)
+- **Approvers**: [@KiroBey](https://github.com/KiroBey)
+- **Privacy policy**: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. Full details in [SECURITY.md](SECURITY.md) and our [Privacy Policy](https://vortex-launcher-seven.vercel.app/privacy.html).
+
 ## Lisans
 
 Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak yayımlanmaktadır.
