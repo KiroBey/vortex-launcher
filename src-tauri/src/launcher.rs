@@ -77,7 +77,7 @@ pub async fn launch(app: AppHandle, req: LaunchRequest) -> Result<String, String
         return Err("Başlatma hedefi boş.".into());
     }
     match req.kind.as_str() {
-        "url" => launch_url(&app, &req),
+        "url" => launch_url(&app, &req).await,
         "app" => launch_app(&app, &req).await,
         "exe" => launch_exe(&app, &req).await,
         "rom" => launch_rom(&app, &req).await,
@@ -86,11 +86,80 @@ pub async fn launch(app: AppHandle, req: LaunchRequest) -> Result<String, String
     }
 }
 
-fn launch_url(app: &AppHandle, req: &LaunchRequest) -> Result<String, String> {
-    let url = &req.target;
+/// Windows/macOS'ta boş `roblox-player:` protokolü RobloxPlayerBeta'yı arka planda kilitli bıraktığı için
+/// kurulu en güncel `RobloxPlayerBeta.exe` (veya macOS `Roblox.app`) doğrudan argümansız başlatılır.
+async fn launch_roblox_native(app: &AppHandle, req: &LaunchRequest) -> Result<String, String> {
+    #[cfg(target_os = "windows")]
+    {
+        let mut search_roots: Vec<PathBuf> = Vec::new();
+        if let Ok(local) = std::env::var("LOCALAPPDATA") {
+            search_roots.push(PathBuf::from(local).join("Roblox").join("Versions"));
+        }
+        search_roots.push(PathBuf::from(r"C:\Program Files (x86)\Roblox\Versions"));
+        search_roots.push(PathBuf::from(r"C:\Program Files\Roblox\Versions"));
+
+        let mut best: Option<(std::time::SystemTime, PathBuf)> = None;
+        for root in search_roots {
+            if let Ok(entries) = std::fs::read_dir(&root) {
+                for entry in entries.flatten() {
+                    let exe = entry.path().join("RobloxPlayerBeta.exe");
+                    if exe.exists() {
+                        let mtime = std::fs::metadata(&exe)
+                            .and_then(|m| m.modified())
+                            .unwrap_or(std::time::UNIX_EPOCH);
+                        if best.as_ref().map(|(t, _)| mtime > *t).unwrap_or(true) {
+                            best = Some((mtime, exe));
+                        }
+                    }
+                }
+            }
+        }
+
+        if let Some((_, exe)) = best {
+            let mut cmd = Command::new(&exe);
+            if let Some(dir) = exe.parent() {
+                cmd.current_dir(dir);
+            }
+            let child = cmd
+                .spawn()
+                .map_err(|e| format!("RobloxPlayerBeta.exe başlatılamadı: {e}"))?;
+            track_async(app, req.id.clone(), child);
+            return Ok("roblox-exe".into());
+        }
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        let app_path = Path::new("/Applications/Roblox.app");
+        if app_path.exists() {
+            let child = Command::new("open")
+                .arg("-W")
+                .arg("-a")
+                .arg(app_path)
+                .spawn()
+                .map_err(|e| format!("Roblox.app başlatılamadı: {e}"))?;
+            track_async(app, req.id.clone(), child);
+            return Ok("roblox-app".into());
+        }
+    }
+
+    // Kurulu istemci bulunamazsa kırık boş protokol yerine resmi Roblox ana sayfasını aç.
+    sleep_launcher(app);
+    app.opener()
+        .open_url("https://www.roblox.com/home", None::<&str>)
+        .map_err(|e| format!("Roblox açılamadı: {e}"))?;
+    Ok("roblox-web".into())
+}
+
+async fn launch_url(app: &AppHandle, req: &LaunchRequest) -> Result<String, String> {
+    let url = req.target.trim();
     let scheme = url.split(':').next().unwrap_or("").trim().to_lowercase();
     if !ALLOWED_SCHEMES.contains(&scheme.as_str()) {
         return Err(format!("İzin verilmeyen protokol: {scheme}:"));
+    }
+    // Boş `roblox-player:` / `roblox:` Windows'ta arka planda kilitli süreç bırakır — yerel istemciyi doğrudan aç!
+    if matches!(scheme.as_str(), "roblox-player" | "roblox") && !url.contains("launchmode:") {
+        return launch_roblox_native(app, req).await;
     }
     // Oyun protokolü tetiklenmeden önce launcher'ı arka plana alıp odağı serbest bırak.
     if req.id != "store-url" && !matches!(scheme.as_str(), "http" | "https") {

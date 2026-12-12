@@ -37,7 +37,7 @@ $description = @"
 Software Developer Submission - False Positive / SmartScreen Reputation Review
 
 Product Name: Vortex Launcher
-Version: 1.0.2
+Version: 1.0.3
 License: MIT Open Source (https://github.com/KiroBey/vortex-launcher)
 Homepage: https://vortex-launcher-seven.vercel.app
 Publisher / Developer: Vortex Launcher Open-Source Project (KiroBey)

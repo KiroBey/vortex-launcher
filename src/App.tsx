@@ -730,7 +730,7 @@ function VortexShell() {
             <span>{t.guide.switchTab}</span>
           </span>
         </div>
-        <div className="text-[11px] text-white/35">Vortex Console OS v1.0.2</div>
+        <div className="text-[11px] text-white/35">Vortex Console OS v1.0.3</div>
       </footer>
 
       <AnimatePresence>
