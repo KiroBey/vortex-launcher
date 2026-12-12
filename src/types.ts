@@ -1,5 +1,5 @@
 export type Platform = "macos" | "windows" | "linux";
-export type Tab = "library" | "store" | "discover" | "settings";
+export type Tab = "library" | "media" | "store" | "discover" | "settings";
 
 export interface ArtworkResult {
   title?: string | null;

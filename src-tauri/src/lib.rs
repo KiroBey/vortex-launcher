@@ -61,6 +61,12 @@ async fn launch_game(app: tauri::AppHandle, request: launcher::LaunchRequest) ->
     launcher::launch(app, request).await
 }
 
+/// Medya uygulamalarını (YouTube, Netflix, Disney+, Twitch, Spotify vb.) konsol uygulama penceresinde başlatır.
+#[tauri::command]
+async fn launch_media_app(app: tauri::AppHandle, url: String, app_mode: bool) -> Result<String, String> {
+    launcher::launch_media(app, url, app_mode).await
+}
+
 #[tauri::command]
 fn get_battery() -> battery::BatteryStatus {
     battery::status()
@@ -97,6 +103,7 @@ pub fn run() {
             detect_compat_layers,
             detect_emulators,
             launch_game,
+            launch_media_app,
             get_battery,
             toggle_fullscreen,
             quit_app,

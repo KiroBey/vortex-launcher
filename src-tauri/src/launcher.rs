@@ -286,3 +286,64 @@ async fn launch_rom(app: &AppHandle, req: &LaunchRequest) -> Result<String, Stri
     track_async(app, req.id.clone(), child);
     Ok("rom".into())
 }
+
+// ---------------------------------------------------------------------------
+// Medya Uygulamaları (YouTube, Netflix, Disney+, Twitch, Spotify vb.)
+// ---------------------------------------------------------------------------
+pub async fn launch_media(app: AppHandle, url: String, app_mode: bool) -> Result<String, String> {
+    let trimmed = url.trim();
+    if !(trimmed.starts_with("https://") || trimmed.starts_with("http://")) {
+        return Err("Yalnızca güvenli http/https medya adresleri açılabilir.".into());
+    }
+
+    sleep_launcher(&app);
+
+    if app_mode {
+        #[cfg(target_os = "windows")]
+        {
+            let mut candidates: Vec<PathBuf> = vec![
+                PathBuf::from(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+                PathBuf::from(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+                PathBuf::from(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+                PathBuf::from(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
+            ];
+            if let Ok(local) = std::env::var("LOCALAPPDATA") {
+                candidates.push(PathBuf::from(&local).join(r"Google\Chrome\Application\chrome.exe"));
+                candidates.push(PathBuf::from(&local).join(r"BraveSoftware\Brave-Browser\Application\brave.exe"));
+            }
+            for bin in candidates {
+                if bin.exists() {
+                    let mut cmd = Command::new(&bin);
+                    cmd.arg(format!("--app={trimmed}")).arg("--start-maximized");
+                    if let Ok(child) = cmd.spawn() {
+                        allow_foreground(child.id());
+                        return Ok("app-window".into());
+                    }
+                }
+            }
+        }
+
+        #[cfg(target_os = "macos")]
+        {
+            let candidates = [
+                "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+                "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+            ];
+            for bin in candidates {
+                if Path::new(bin).exists() {
+                    let mut cmd = Command::new(bin);
+                    cmd.arg(format!("--app={trimmed}"));
+                    if cmd.spawn().is_ok() {
+                        return Ok("app-window".into());
+                    }
+                }
+            }
+        }
+    }
+
+    app.opener()
+        .open_url(trimmed, None::<&str>)
+        .map_err(|e| format!("Medya uygulaması açılamadı: {e}"))?;
+    Ok("browser".into())
+}

@@ -4,10 +4,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
+$latestWebsiteExe = Get-ChildItem "C:\Users\irbik\.gemini\antigravity\scratch\vortex-website\public\downloads\Vortex*setup.exe" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+$latestBundleExe = Get-ChildItem (Join-Path $repoRoot "src-tauri\target\release\bundle\nsis\Vortex*setup.exe") -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 $candidates = @(
   $ExePath,
-  "C:\Users\irbik\.gemini\antigravity\scratch\vortex-website\public\downloads\Vortex-Launcher_1.0.0_x64-setup.exe",
-  (Join-Path $repoRoot "src-tauri\target\release\bundle\nsis\Vortex Launcher_1.0.0_x64-setup.exe")
+  $latestWebsiteExe,
+  $latestBundleExe
 ) | Where-Object { $_ -and (Test-Path $_) }
 
 if (-not $candidates) {
@@ -35,15 +37,17 @@ $description = @"
 Software Developer Submission - False Positive / SmartScreen Reputation Review
 
 Product Name: Vortex Launcher
-Version: 1.0.0
-Publisher / Developer: Vortex Launcher Project
+Version: 1.0.2
+License: MIT Open Source (https://github.com/KiroBey/vortex-launcher)
+Homepage: https://vortex-launcher-seven.vercel.app
+Publisher / Developer: Vortex Launcher Open-Source Project (KiroBey)
 Technology Stack: Tauri v2 (Rust + WebView2 + React + TypeScript), NSIS x64 Installer
 File Name: $($fi.Name)
 File Size: $($fi.Length) bytes ($sizeMb MB)
 SHA-256: $sha256
 
 Description:
-Vortex Launcher is a legitimate, clean, open desktop game launcher (similar to Steam Big Picture / Playnite) built with Tauri v2 and Rust. It scans locally installed Steam and Epic Games titles, supports Xbox/PlayStation gamepads via standard Web APIs, and launches games using official OS/store protocols (steam://, com.epicgames.launcher://, local .exe/.app). It contains no malware, adware, obfuscation, or unauthorized background behavior. Please review and whitelist this build for Windows Defender / SmartScreen.
+Vortex Launcher is a legitimate, clean, MIT open-source desktop game & media launcher (similar to Steam Big Picture / Playnite) built with Tauri v2 and Rust. Full source code and reproducible GitHub Actions build workflows are publicly inspectable at https://github.com/KiroBey/vortex-launcher. It scans locally installed Steam and Epic Games titles, supports Xbox/PlayStation gamepads via standard Web APIs, launches games using official OS/store protocols (steam://, com.epicgames.launcher://), and opens streaming apps (YouTube, Netflix, Disney+, Twitch, Spotify) via the system browser. It contains zero malware, adware, obfuscation, or unauthorized background behavior. Please review and classify this release as clean for Windows Defender / SmartScreen.
 "@
 
 try {

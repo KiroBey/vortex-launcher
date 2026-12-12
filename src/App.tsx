@@ -37,10 +37,11 @@ import { AppProvider, useApp } from "./state/AppContext";
 import { AuthProvider, useAuth } from "./state/AuthContext";
 import type { Game, LaunchKind, Tab } from "./types";
 import { DiscoverView } from "./views/DiscoverView";
+import { MediaView } from "./views/MediaView";
 import { SettingsView } from "./views/SettingsView";
 import { StoreView } from "./views/StoreView";
 
-const TABS: Tab[] = ["library", "store", "discover", "settings"];
+const TABS: Tab[] = ["library", "media", "store", "discover", "settings"];
 
 /** Minimalist geometric cyan-to-violet V logo. */
 function VortexLogo() {
@@ -677,6 +678,9 @@ function VortexShell() {
         </div>
       ) : (
         <div className="relative z-20 min-h-0 flex-1 pb-16">
+          {activeTab === "media" && (
+            <MediaView active={activeTab === "media" && !modal && !linkModal && !showLoginScreen} />
+          )}
           {activeTab === "store" && (
             <StoreView
               active={activeTab === "store" && !modal && !linkModal && !showLoginScreen}
@@ -726,7 +730,7 @@ function VortexShell() {
             <span>{t.guide.switchTab}</span>
           </span>
         </div>
-        <div className="text-[11px] text-white/35">Vortex Console OS v1.0</div>
+        <div className="text-[11px] text-white/35">Vortex Console OS v1.0.2</div>
       </footer>
 
       <AnimatePresence>

@@ -95,6 +95,14 @@ export async function openUrl(url: string): Promise<void> {
   });
 }
 
+export async function launchMediaApp(url: string, appMode = true): Promise<string> {
+  if (!isTauri()) {
+    window.open(url, "_blank", "noopener,noreferrer");
+    return "browser";
+  }
+  return invoke<string>("launch_media_app", { url, appMode });
+}
+
 export async function openFile(path: string): Promise<void> {
   if (!isTauri()) return;
   await invoke("launch_game", { request: { id: "file", kind: "file", target: path, args: [] } });

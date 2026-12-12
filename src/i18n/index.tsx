@@ -40,7 +40,7 @@ export function detectSystemLang(): Lang {
 }
 
 export interface Dict {
-  tabs: { library: string; store: string; discover: string; settings: string };
+  tabs: { library: string; media: string; store: string; discover: string; settings: string };
   addGame: string;
   play: string;
   running: string;
@@ -125,7 +125,7 @@ export interface Dict {
 
 const DICTS: Record<Lang, Dict> = {
   tr: {
-    tabs: { library: "Kütüphane", store: "Mağaza", discover: "Keşfet", settings: "Ayarlar" },
+    tabs: { library: "Kütüphane", media: "Medya", store: "Mağaza", discover: "Keşfet", settings: "Ayarlar" },
     addGame: "Oyun Ekle",
     play: "OYNA",
     running: "ÇALIŞIYOR",
@@ -216,7 +216,7 @@ const DICTS: Record<Lang, Dict> = {
     },
   },
   en: {
-    tabs: { library: "Library", store: "Store", discover: "Discover", settings: "Settings" },
+    tabs: { library: "Library", media: "Media", store: "Store", discover: "Discover", settings: "Settings" },
     addGame: "Add Game",
     play: "PLAY",
     running: "RUNNING",
@@ -307,7 +307,7 @@ const DICTS: Record<Lang, Dict> = {
     },
   },
   fr: {
-    tabs: { library: "Bibliothèque", store: "Boutique", discover: "Explorer", settings: "Paramètres" },
+    tabs: { library: "Bibliothèque", media: "Médias", store: "Boutique", discover: "Explorer", settings: "Paramètres" },
     addGame: "Ajouter un jeu",
     play: "JOUER",
     running: "EN COURS",
@@ -398,7 +398,7 @@ const DICTS: Record<Lang, Dict> = {
     },
   },
   de: {
-    tabs: { library: "Bibliothek", store: "Shop", discover: "Entdecken", settings: "Einstellungen" },
+    tabs: { library: "Bibliothek", media: "Medien", store: "Shop", discover: "Entdecken", settings: "Einstellungen" },
     addGame: "Spiel hinzufügen",
     play: "SPIELEN",
     running: "LÄUFT",
@@ -489,7 +489,7 @@ const DICTS: Record<Lang, Dict> = {
     },
   },
   es: {
-    tabs: { library: "Biblioteca", store: "Tienda", discover: "Explorar", settings: "Ajustes" },
+    tabs: { library: "Biblioteca", media: "Media", store: "Tienda", discover: "Explorar", settings: "Ajustes" },
     addGame: "Añadir juego",
     play: "JUGAR",
     running: "EN EJECUCIÓN",
