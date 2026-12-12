@@ -60,8 +60,24 @@ export function LinkAccountModal({
     const url =
       provider === "steam" ? backend.steamOAuthStartUrl(token) : backend.epicOAuthStartUrl(token);
     sfx.confirm();
-    setWaitingOAuth(true);
     setError(null);
+    if (backend.isLocalToken(token)) {
+      // Yerel konsol modunda resmi mağaza sayfasını aç ve profil linki / görünen ad ile tek tıkla bağlanmayı göster
+      setShowHelp(true);
+      if (api.isTauri()) {
+        await api.openUrl(url).catch((e) => setError(String(e)));
+      } else {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+      toast(
+        provider === "steam"
+          ? "Steam açıldı. Giriş yaptıktan sonra profil linkini aşağıya yapıştırıp bağlayabilirsin."
+          : "Epic Games açıldı. Görünen adını aşağıya yazıp tek tıkla bağlayabilirsin.",
+        "info",
+      );
+      return;
+    }
+    setWaitingOAuth(true);
     if (api.isTauri()) {
       await api.openUrl(url).catch((e) => setError(String(e)));
     } else {

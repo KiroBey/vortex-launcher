@@ -53,6 +53,7 @@ const LABELS = {
     suspended: "Askıya Alındı",
     back: "Geri",
     offline: "Merkezi sunucu (localhost:4000) çevrimdışı. Başlatıp yenileyin.",
+    refresh: "Yenile",
     strength: ["Çok Zayıf", "Zayıf", "Orta", "Güçlü", "Çok Güçlü"],
     cardPreview: "KİM OYNUYOR? KART ÖNİZLEMESİ",
   },
@@ -85,6 +86,7 @@ const LABELS = {
     suspended: "Suspended",
     back: "Back",
     offline: "Central backend (localhost:4000) is offline.",
+    refresh: "Refresh",
     strength: ["Too Short", "Weak", "Fair", "Strong", "Very Strong"],
     cardPreview: "PROFILE CARD PREVIEW",
   },
@@ -117,6 +119,7 @@ const LABELS = {
     suspended: "Suspendu",
     back: "Retour",
     offline: "Serveur central (localhost:4000) hors ligne.",
+    refresh: "Actualiser",
     strength: ["Trop court", "Faible", "Moyen", "Fort", "Très fort"],
     cardPreview: "APERÇU DE LA CARTE PROFIL",
   },
@@ -149,6 +152,7 @@ const LABELS = {
     suspended: "Gesperrt",
     back: "Zurück",
     offline: "Zentraler Server (localhost:4000) ist offline.",
+    refresh: "Aktualisieren",
     strength: ["Zu kurz", "Schwach", "Okay", "Stark", "Sehr stark"],
     cardPreview: "PROFILKARTEN-VORSCHAU",
   },
@@ -181,6 +185,7 @@ const LABELS = {
     suspended: "Suspendido",
     back: "Atrás",
     offline: "Servidor central (localhost:4000) desconectado.",
+    refresh: "Actualizar",
     strength: ["Muy corta", "Débil", "Media", "Fuerte", "Muy fuerte"],
     cardPreview: "VISTA PREVIA DEL PERFIL",
   },
@@ -431,7 +436,7 @@ export function WhoIsPlaying() {
                   onClick={() => void refreshProfiles()}
                   className="cursor-pointer rounded bg-amber-400/20 px-2.5 py-1 font-bold hover:bg-amber-400/30"
                 >
-                  Yenile
+                  {L.refresh}
                 </button>
               </div>
             )}

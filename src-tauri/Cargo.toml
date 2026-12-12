@@ -1,6 +1,6 @@
 [package]
 name = "vortex-launcher"
-version = "1.0.0"
+version = "1.0.1"
 description = "Vortex Launcher — PS5 & Steam Big Picture tarzı ultra hızlı konsol oyun başlatıcısı"
 authors = ["Vortex"]
 edition = "2021"
