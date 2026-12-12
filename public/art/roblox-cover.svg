@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="48%" stop-color="#151d33"/>
+      <stop offset="100%" stop-color="#070a12"/>
+    </linearGradient>
+    <radialGradient id="rim" cx="50%" cy="40%" r="54%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#070a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="78%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="cubeA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="cubeB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#rim)"/>
+  <!-- Modern 3D floating architectural blocks -->
+  <g opacity="0.55">
+    <rect x="-30" y="70" width="160" height="160" rx="22" transform="rotate(-18 50 150)" fill="url(#cubeA)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+    <rect x="460" y="120" width="170" height="170" rx="24" transform="rotate(22 545 205)" fill="url(#cubeB)" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+    <rect x="30" y="540" width="130" height="130" rx="18" transform="rotate(14 95 605)" fill="url(#cubeB)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <rect x="440" y="560" width="140" height="140" rx="20" transform="rotate(-14 510 630)" fill="url(#cubeA)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+  </g>
+  <!-- Modern official brushed silver / pure white tilted square logo -->
+  <g transform="translate(300 390) rotate(14)">
+    <rect x="-132" y="-116" width="264" height="264" rx="24" fill="rgba(0,0,0,0.55)"/>
+    <rect x="-132" y="-132" width="264" height="264" rx="24" fill="url(#silver)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3"/>
+    <rect x="-44" y="-44" width="88" height="88" rx="8" fill="#0d1324"/>
+  </g>
+  <text x="300" y="756" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="900" font-size="78" letter-spacing="10">ROBLOX</text>
+</svg>
